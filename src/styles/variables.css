@@ -1,0 +1,7 @@
+:root {
+    --font-family: Inter, system-ui, sans-serif;
+    --bg-color: #f4f4f4;
+    --primary-color: #7654d6;
+    --text-color: #333;
+    --container-width: 1440px;
+}
