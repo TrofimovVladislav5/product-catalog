@@ -1,0 +1,23 @@
+.catalog {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 4vw, 24px);
+  padding: clamp(12px, 4vw, 24px);
+}
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.title {
+  font-size: clamp(19px, 6vw, 24px);
+  font-weight: 700;
+}
+
+.counter {
+  font-size: 14px;
+  color: var(--color-accent);
+}

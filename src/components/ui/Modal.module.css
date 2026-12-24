@@ -1,0 +1,38 @@
+.modal {
+  width: calc(100% - 32px);
+  max-width: var(--modal-max-width, 440px);
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-surface);
+  background-color: transparent;
+  color: inherit;
+  overflow: hidden;
+}
+
+.modal::backdrop {
+  background-color: var(--color-backdrop);
+}
+
+.modalCard {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+}
+
+.closeButton {
+  margin: 4px 8px 4px auto;
+}
+
+.closeButton:focus-visible {
+  outline-offset: 0;
+}
+
+.body {
+  --inset: clamp(16px, 5vw, 24px);
+  padding: 0 var(--inset) var(--inset);
+  overflow: auto;
+  overscroll-behavior: contain;
+}

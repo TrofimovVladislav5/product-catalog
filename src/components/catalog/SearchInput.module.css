@@ -1,0 +1,70 @@
+.inputForm {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  border: 1px solid var(--color-border-input);
+  border-radius: 20px;
+  background-color: var(--color-bg-surface);
+  overflow: hidden;
+}
+
+.inputForm:focus-within {
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 1px var(--color-focus);
+}
+
+.input {
+  padding: 12px;
+  flex: 1;
+  min-width: 0;
+  caret-color: var(--color-accent);
+  border: none;
+  outline: none;
+  background-color: transparent;
+}
+
+.input:placeholder-shown {
+  text-overflow: ellipsis;
+}
+
+.searchButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 54px;
+  padding: 0;
+  background-color: var(--color-bg-muted);
+  color: var(--color-text-secondary);
+  border-radius: 0;
+}
+
+.searchButton:focus-visible {
+  outline: none;
+}
+
+.searchButton:focus-visible .searchIcon {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+.searchButton:active {
+  background-color: var(--color-bg-pressed);
+}
+
+@media (hover: hover) {
+  .searchButton:hover {
+    filter: brightness(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .searchIcon {
+    transition: transform 0.2s ease-out;
+  }
+
+  .searchButton:active .searchIcon {
+    transform: scale(0.85);
+  }
+}

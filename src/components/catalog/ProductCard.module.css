@@ -1,0 +1,69 @@
+.card,
+.skeletonCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  gap: 8px;
+}
+
+.card {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  text-align: left;
+  background-color: transparent;
+  border: none;
+  border-radius: var(--radius-media);
+  overflow-wrap: anywhere;
+}
+
+.card:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  box-shadow:
+    0 0 0 3px var(--color-bg-surface),
+    0 0 0 5px var(--color-focus);
+}
+
+.title {
+  font-size: clamp(14px, 2.5vw, 16px);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.price {
+  font-size: clamp(18px, 4vw, 20px);
+  font-weight: 600;
+}
+
+.skeletonCard .skeletonImage {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-media);
+}
+
+.skeletonTitle {
+  width: 85%;
+  height: 20px;
+}
+
+.skeletonPrice {
+  width: 45%;
+  height: 24px;
+}
+
+@media (hover: hover) {
+  .card:hover .title {
+    color: var(--color-accent);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card img {
+    transition: transform 0.3s ease-out;
+  }
+
+  .card:hover img {
+    transform: scale(1.05);
+  }
+}

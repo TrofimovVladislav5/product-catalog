@@ -4,9 +4,30 @@
 
 body {
   font-family: var(--font-family);
-  color: var(--text-color);
-  background-color: var(--bg-color);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-page);
 }
 
 #root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.page-container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: var(--page-padding);
+}
+
+.card-surface {
+  background-color: var(--color-bg-surface);
+  border-radius: var(--radius-surface);
 }
