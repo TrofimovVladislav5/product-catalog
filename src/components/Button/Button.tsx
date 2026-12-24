@@ -1,18 +1,12 @@
-import type { ButtonHTMLAttributes } from 'react';
+import type { ButtonHTMLAttributes } from 'react'
 import styles from './Button.module.css'
 
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement>;
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement>
 
-export const Button = ({
-  children,
-  className = "",
-  ...props
-}: ButtonProps) => {
+export const Button = ({ children, className = '', ...props }: ButtonProps) => {
   return (
-    <button 
-        className={`${styles.button} ${className}`} 
-        {...props}>
+    <button className={`${styles.button} ${className}`} {...props}>
       {children}
     </button>
-  );
+  )
 }

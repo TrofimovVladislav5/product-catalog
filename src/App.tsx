@@ -1,164 +1,20 @@
 import styles from './App.module.css'
-import { Card } from './components/Card';
-import { SearchInput } from './components/SearchInput';
-import { ProductGrid } from './components/ProductGrid';
-import Logo from './assets/polka-icon.svg?react';
-import type { Product } from './types/product';
-import { useState } from 'react';
-
-const products: Product[] = [
-  {
-    "id": 1,
-    "title": "Смарт-часы X100",
-    "price": 7490,
-    "category": "Гаджеты",
-    "image": "https://picsum.photos/id/1/600/600",
-    "description": "Водонепроницаемые, GPS, 7-дневный аккумулятор"
-  },
-  {
-    "id": 2,
-    "title": "Беспроводные наушники AirBeat",
-    "price": 4990,
-    "category": "Аудио",
-    "image": "https://picsum.photos/id/2/600/600",
-    "description": "Активное шумоподавление, 30 часов работы, чехол в комплекте"
-  },
-  {
-    "id": 3,
-    "title": "Кофемашина Compacto",
-    "price": 24990,
-    "category": "Кухня",
-    "image": "https://picsum.photos/id/3/600/600",
-    "description": "Рожковая, 15 бар, капучинатор, съёмный бак 1.5 л"
-  },
-  {
-    "id": 4,
-    "title": "Механическая клавиатура Type75",
-    "price": 8990,
-    "category": "Гаджеты",
-    "image": "https://picsum.photos/id/4/600/600",
-    "description": "75%, hot-swap переключатели, подсветка per-key, USB-C"
-  },
-  {
-    "id": 5,
-    "title": "Термокружка SteelGo 450 мл",
-    "price": 1290,
-    "category": "Кухня",
-    "image": "https://picsum.photos/id/5/600/600",
-    "description": "Держит тепло 6 часов, не протекает, подходит для подстаканника"
-  },
-  {
-    "id": 6,
-    "title": "Портативная колонка BoomMini",
-    "price": 3590,
-    "category": "Аудио",
-    "image": "https://picsum.photos/id/6/600/600",
-    "description": "20 Вт, защита IPX7, 12 часов работы, стереопара из двух колонок"
-  },
-  {
-    "id": 7,
-    "title": "Робот-пылесос CleanBot",
-    "price": 19990,
-    "category": "Дом",
-    "image": "https://picsum.photos/id/7/600/600",
-    "description": "Лидар-навигация, влажная уборка, база самоочистки, приложение"
-  },
-  {
-    "id": 8,
-    "title": "Умная лампа GlowColor",
-    "price": 1590,
-    "category": "Дом",
-    "image": "https://picsum.photos/id/8/600/600",
-    "description": "16 млн цветов, управление с телефона, сценарии по расписанию"
-  },
-  {
-    "id": 9,
-    "title": "Внешний аккумулятор PowerCell 20000",
-    "price": 2290,
-    "category": "Гаджеты",
-    "image": "https://picsum.photos/id/9/600/600",
-    "description": "65 Вт, два USB-C и USB-A, заряжает ноутбук, дисплей заряда"
-  },
-  {
-    "id": 10,
-    "title": "Кресло ErgoSoft",
-    "price": 15900,
-    "category": "Дом",
-    "image": "https://picsum.photos/id/10/600/600",
-    "description": "Поясничная поддержка, сетчатая спинка, регулировка подлокотников 4D"
-  },
-  {
-    "id": 11,
-    "title": "Игровая мышь SwiftMouse",
-    "price": 3290,
-    "category": "Гаджеты",
-    "image": "https://picsum.photos/id/11/600/600",
-    "description": "Сенсор 26000 dpi, 59 г, оптические переключатели, 2.4 ГГц и Bluetooth"
-  },
-  {
-    "id": 12,
-    "title": "Фитнес-браслет PulseBand",
-    "price": 3990,
-    "category": "Гаджеты",
-    "image": "https://picsum.photos/id/12/600/600",
-    "description": "Пульс и SpO2, 110 тренировок, 14 дней без подзарядки"
-  },
-  {
-    "id": 13,
-    "title": "Электрочайник AquaBoil",
-    "price": 2790,
-    "category": "Кухня",
-    "image": "https://picsum.photos/id/13/600/600",
-    "description": "Стеклянный корпус, подсветка, поддержание температуры 40–90 °C"
-  },
-  {
-    "id": 14,
-    "title": "Веб-камера ClearCam 1080p",
-    "price": 4590,
-    "category": "Гаджеты",
-    "image": "https://picsum.photos/id/14/600/600",
-    "description": "1080p 60 fps, автофокус, шторка, шумоподавляющие микрофоны"
-  },
-  {
-    "id": 15,
-    "title": "Настольная лампа DeskLight",
-    "price": 1890,
-    "category": "Дом",
-    "image": "https://picsum.photos/id/15/600/600",
-    "description": "3 температуры света, диммер, USB-порт в основании"
-  },
-  {
-    "id": 16,
-    "title": "Блендер MixPro",
-    "price": 5490,
-    "category": "Кухня",
-    "image": "https://picsum.photos/id/16/600/600",
-    "description": "1200 Вт, чаша 1.8 л и бутылка to-go, измельчение льда"
-  },
-  {
-    "id": 17,
-    "title": "Коврик для мыши PadPro XL",
-    "price": 990,
-    "category": "Аксессуары",
-    "image": "https://picsum.photos/id/17/600/600",
-    "description": "900×400 мм, прошитые края, тканевая поверхность, антискольжение"
-  },
-  {
-    "id": 18,
-    "title": "USB-хаб HubMax 7-в-1",
-    "price": 2190,
-    "category": "Аксессуары",
-    "image": "https://picsum.photos/id/18/600/600",
-    "description": "HDMI 4K, SD/microSD, 3×USB 3.0, PD-проход 100 Вт"
-  }
-]
-
+import { Card } from './components/Card'
+import { SearchInput } from './components/SearchInput'
+import { ProductGrid } from './components/ProductGrid'
+import { ProductModal } from './components/ProductModal'
+import Logo from './assets/polka-icon.svg?react'
+import type { Product } from './types/product'
+import { useState } from 'react'
+import { useProducts } from './hooks/useProducts'
 
 function App() {
-  const [searchQuery, setSearchQuery] = useState("")
+  const { products, isLoading } = useProducts()
+  const [searchQuery, setSearchQuery] = useState('')
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null)
 
   const filteredProducts = products.filter((product) => {
-    product.title.toLowerCase().includes(searchQuery.toLowerCase())
+    return product.title.toLowerCase().includes(searchQuery.toLowerCase())
   })
 
   return (
@@ -166,44 +22,46 @@ function App() {
       <header className={styles.header}>
         <div className={styles.headerContainer}>
           <div className={styles.logo}>
-            <Logo aria-hidden="true"/>
-            <span className={styles.logoTitle}>Полка</span>  
+            <Logo aria-hidden='true' />
+            <span className={styles.logoTitle}>Полка</span>
           </div>
 
-          <SearchInput 
+          <SearchInput
             className={styles.search}
-            placeholder="Поиск по названию"
-            onSearch={(value) => console.log(value)}
+            placeholder='Поиск по названию'
+            onSearch={setSearchQuery}
           />
         </div>
       </header>
 
       <main className={styles.main}>
-        <Card 
-          as="section" 
-          className={styles.sectionCatalog}
-          aria-labelledby="catalog-title"
-        >
+        <Card as='section' className={styles.sectionCatalog} aria-labelledby='catalog-title'>
           <div className={styles.sectionHeading}>
-            <h1 
-              id="catalog-title" 
-              className={styles.sectionTitle}
-            >
+            <h1 id='catalog-title' className={styles.sectionTitle}>
               Каталог товаров
             </h1>
 
-            <span className={styles.sectionCounter}>
-              {products.length} товаров
-            </span>
+            {!isLoading && (
+              <span className={styles.sectionCounter}>{filteredProducts.length} товаров</span>
+            )}
           </div>
 
           <ProductGrid
-            products={products}
+            products={filteredProducts}
             className={styles.sectionGrid}
-            onProductClick={(product) => console.log(product)}
+            isLoading={isLoading}
+            onProductClick={setSelectedProduct}
           />
         </Card>
       </main>
+
+      {selectedProduct && (
+        <ProductModal
+          product={selectedProduct}
+          onClose={() => setSelectedProduct(null)}
+          onBuy={(product) => console.log(product)}
+        />
+      )}
     </>
   )
 }

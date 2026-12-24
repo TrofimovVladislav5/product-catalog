@@ -3,11 +3,10 @@
 @import './variables.css';
 
 body {
-    font-family: var(--font-family);
-    color: var(--text-color);
-    background-color: var(--bg-color);
+  font-family: var(--font-family);
+  color: var(--text-color);
+  background-color: var(--bg-color);
 }
 
 #root {
-    
 }
